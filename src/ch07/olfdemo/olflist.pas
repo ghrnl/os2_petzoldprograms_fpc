@@ -2,7 +2,7 @@
    OLFLIST.C -- Lists OS/2 Outline Fonts
                 (c) Charles Petzold, 1993
   ----------------------------------------*/}
-{ port to fpc 2.6.4 GH Renkema 2021 }
+{ port to fpc 2.6.4 GH Renkema 2021-2026 }
 
 procedure PaintClient (hps: cardinal; cxClient, cyClient: integer);
 
@@ -15,14 +15,14 @@ var
   szBuffer: array[0 .. FACESIZE + 32-1] of char;
   fm: FONTMETRICS;
   i: integer;
-  pfl: PFACELIST;
+  pflPC: PFACELIST;
   ptl: POINTL;
 
 begin {PaintClient}
 
      { Get pointer to FACELIST structure }
 
-     pfl := GetAllOutlineFonts (hps,HWND_DESKTOP) ;
+     pflPC := GetAllOutlineFonts (hps,HWND_DESKTOP) ;
 
      { Set POINTL structure to upper left corner of client }
 
@@ -31,12 +31,12 @@ begin {PaintClient}
 
      { Loop through all the outline fonts }
 
-     for i := 0  to pfl^.iNumFaces-1  do
+     for i := 0  to pflPC^.iNumFaces-1  do
           begin
 
           { Create the logical font and select it }
 
-          CreateOutlineFont (hps, LCID_FONT, pfl^.szFacename[i], 0, 0) ; 
+          CreateOutlineFont (hps, LCID_FONT, pflPC^.szFacename[i], 0, 0) ; 
           GpiSetCharSet (hps, LCID_FONT) ;
 
           { Scale the selected font }
@@ -45,7 +45,7 @@ begin {PaintClient}
 
           { Query the font metrics of the current font }
 
-          fm:=pfmAll[i];
+          GpiQueryFontMetrics (hps, sizeof (FONTMETRICS), fm) ;
 
           { Set up a text string to display }
 
