@@ -2,7 +2,7 @@
    OLF.C -- Easy access to OS/2 outline fonts
             (c) Charles Petzold, 1993
   --------------------------------------------*/}
-{ port to fpc 2.6.4 GH Renkema 2021 }
+{ port to fpc 2.6.4 GH Renkema 2021-2026 }
 
 type FACELIST = record
     iNumFaces: integer ;
@@ -25,8 +25,7 @@ begin {GetAllOutlineFonts}
 
   { Check for changed fonts }
 
-  if ( not( (QFA_PUBLIC>0) 
-       and (GpiQueryFontAction (hps, QFA_PUBLIC)>0))
+  if ( (QFA_PUBLIC and GpiQueryFontAction (hps, QFA_PUBLIC)=0)
        and (pfl <> nil )
      )
   then
@@ -41,13 +40,14 @@ begin {GetAllOutlineFonts}
      { Determine the number of fonts }
 
      lFonts := 0 ;
-     setlength(pfmAll,1000);
+     setlength(pfmAll,1);
      lFonts := GpiQueryFonts (hps, QF_PUBLIC, nil, lFonts, 0, pfmAll[0]) ;
 
      if not (lFonts = 0) then begin
-          ;
 
      { Allocate memory for FONTMETRICS structures }
+
+     setlength(pfmAll,lFonts);
 
                // Get all fonts
 
@@ -58,15 +58,14 @@ begin {GetAllOutlineFonts}
 
      new(pfl);
      pfl^.iNumFaces := 0 ;
-     setlength(pfl^.szFacename,lFonts+1);
-     setlength(pfmAll,lFonts+1);
+     setlength(pfl^.szFacename,lFonts);
 
      { Loop through all fonts }
      for l := 0  to lFonts-1 do
           begin
                     // Check if outline font
 
-          if (pfmAll[l].fsDefn>0 and FM_DEFN_OUTLINE) then
+          if (pfmAll[l].fsDefn and FM_DEFN_OUTLINE)>0 then
                begin
                { Reallocate FACELIST structure and store face name }
                {just made a large array here }
