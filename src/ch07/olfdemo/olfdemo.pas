@@ -111,6 +111,8 @@ begin
   WinDestroyWindow (hwndFrame) ;
   WinDestroyMsgQueue (hmq) ;
   WinTerminate (hab);
+  
+  if (pfl<>nil) then
+    dispose(pfl)
 
 end.
-
