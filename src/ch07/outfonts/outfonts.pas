@@ -6,7 +6,7 @@ program outfonts;
    OUTFONTS.C -- Displays OS/2 Outline Fonts
                  (c) Charles Petzold, 1993
   -------------------------------------------*/}
-{ port to fpc 2.6.4 GH Renkema 2021 }
+{ port to fpc 2.6.4 GH Renkema 2021 - 2026 }
 
 {$APPTYPE GUI}
 
@@ -121,7 +121,7 @@ begin
 
                { Get new fonts if they've changed }
 
-               if ((QFA_PUBLIC>0) and (GpiQueryFontAction (hps, QFA_PUBLIC)>0)) then
+               if ((QFA_PUBLIC and GpiQueryFontAction (hps, QFA_PUBLIC))>0) then
                     begin
                     lFonts := GetAllOutlineFonts (hps, pfm) ;
                     end;
