@@ -3,9 +3,11 @@ var
   i: Integer;
 begin
   for i := length(S) downto 1 do
-    if S[i] = Chr then
-      Exit(i);
+    if S[i] = Chr then begin
+      LastCharPos := i;
+      exit;
+    end;
   { 20221216 return 0 when we get here }
-  Exit(0);
+  LastCharPos := 0;
 end;
 
