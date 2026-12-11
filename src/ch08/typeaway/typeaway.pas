@@ -4,7 +4,7 @@ program typeaway;
    TYPEAWAY.C -- Typing Program
                  (c) Charles Petzold, 1993
   -----------------------------------------*/}
-{ port to fpc 2.6.4 GH Renkema 2021 }
+{ port to fpc 2.6.4 GH Renkema 2021 - 2026 }
 
 {$APPTYPE GUI}
 
@@ -174,15 +174,24 @@ begin
 
           WM_CHAR: begin
                if (xMax = 0 ) or ( yMax = 0) then
-                    {return 0 ;} 
+                    begin
+                    ClientWindowProc := nil;
+                    exit;
+                    end
                else begin
 
                if ((CHARMSG(@msg).fs) and (KC_KEYUP))>0 then
-                    {return 0 ;}
+                    begin
+                    ClientWindowProc := nil;
+                    exit;
+                    end
                else begin
 
                if ((CHARMSG(@msg).fs) and (KC_INVALIDCHAR))>0 then
-                    {return 0 ;} 
+                    begin
+                    ClientWindowProc := nil;
+                    exit;
+                    end
                else begin
 
                if ((CHARMSG(@msg).fs) and (KC_INVALIDCOMP))>0 then
@@ -306,7 +315,7 @@ begin
 
                          if (fInsertMode) then
                               GpiCharStringAt (hps, ptl,
-                                               {(LONG)} (xMax - xCursor),
+                                               (xMax - xCursor),
                                                BUFFER (xCursor, yCursor))
                          else begin
                               GpiCharStringAt (hps, ptl, 1,
@@ -413,7 +422,7 @@ begin
                                    GpiSetBackMix (hps, BM_OVERPAINT) ;
 
                                    GpiCharStringAt (hps, ptl,
-                                             {(LONG)} (xMax - xCursor), 
+                                             (xMax - xCursor), 
                                              BUFFER (xCursor, yCursor)) ;
 
                                    GpiSetCharSet (hps, LCID_DEFAULT) ;
@@ -450,7 +459,7 @@ begin
                else
                  szBuffer := 'Insert Mode: OFF';
                GpiCharStringAt (hps, ptl,
-                                {(LONG)} strlen(szBuffer),
+                                strlen(szBuffer),
                                 szBuffer) ;
 
                ptl.x := 0 ;
@@ -467,7 +476,7 @@ begin
                          ptl.x := 0 ;
                          ptl.y := cyClient - cyChar * (i + 1) + cyDesc ;
 
-                         GpiCharStringAt (hps, ptl, {(LONG)} xMax,
+                         GpiCharStringAt (hps, ptl, xMax,
                                                      BUFFER (0, i)) ;
                     end;
                end;
