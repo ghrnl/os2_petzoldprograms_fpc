@@ -4,7 +4,7 @@ program sketch;
    SKETCH.C -- Mouse Sketching Program
                (c) Charles Petzold, 1993
   ---------------------------------------*/}
-{ port to fpc 2.6.4 GH Renkema 2021 }
+{ port to fpc 2.6.4 GH Renkema 2021 - 2026 }
 
 {$APPTYPE GUI}
 
@@ -74,7 +74,9 @@ begin
                     begin
                     GpiDestroyPS (hpsMemory) ;
                     DevCloseDC (hdcMemory) ;
-                    {return} MRFROMSHORT (1) ;
+                    {return MRFROMSHORT (1) ;}
+                    ClientWndProc := pointer(1);
+                    exit;
                     end;
 
                          // Set bitmap in memory PS and clear it
